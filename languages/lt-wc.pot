@@ -1,0 +1,123 @@
+# Translation Template for LT WC
+# Copyright (C) 2025 ltan.dev
+# This file is distributed under the GPL v3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: LT WC 0.1\n"
+"Report-Msgid-Bugs-To: https://ltan.dev\n"
+"POT-Creation-Date: 2025-11-15 00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lt-wc.php
+msgid "<strong>LT WC</strong> requires WooCommerce to be installed and active. You can download %s here."
+msgstr ""
+
+#: lt-wc.php
+msgid "Settings"
+msgstr ""
+
+#: includes/gateways/class-lt-wc-gateway-custom-order.php
+msgid "Custom Order Payment"
+msgstr ""
+
+msgid "Accept custom order payments with configurable fees and messages."
+msgstr ""
+
+msgid "Enable/Disable"
+msgstr ""
+
+msgid "Enable Custom Order Payment"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Payment method description that the customer will see on your checkout."
+msgstr ""
+
+msgid "Place your order and complete payment as instructed."
+msgstr ""
+
+msgid "Instructions"
+msgstr ""
+
+msgid "Instructions that will be added to the thank you page and emails."
+msgstr ""
+
+msgid "Success Message"
+msgstr ""
+
+msgid "Custom message to display after successful order placement."
+msgstr ""
+
+msgid "Thank you for your order! We will process it shortly."
+msgstr ""
+
+msgid "Fee Settings"
+msgstr ""
+
+msgid "Configure additional fees for this payment method."
+msgstr ""
+
+msgid "Enable Fee"
+msgstr ""
+
+msgid "Add a fee to orders using this payment method"
+msgstr ""
+
+msgid "Fee Name"
+msgstr ""
+
+msgid "The name of the fee as displayed to customers."
+msgstr ""
+
+msgid "Payment Processing Fee"
+msgstr ""
+
+msgid "Fee Type"
+msgstr ""
+
+msgid "Choose whether the fee is a fixed amount or a percentage of the cart total."
+msgstr ""
+
+msgid "Fixed Amount"
+msgstr ""
+
+msgid "Percentage"
+msgstr ""
+
+msgid "Fee Amount"
+msgstr ""
+
+msgid "Enter the fee amount. For fixed: enter amount (e.g., 5.00). For percentage: enter percentage (e.g., 2.50 for 2.5%)."
+msgstr ""
+
+msgid "Fee Taxable"
+msgstr ""
+
+msgid "Make the fee taxable"
+msgstr ""
+
+msgid "Fee Tax Class"
+msgstr ""
+
+msgid "Choose the tax class for the fee (only applies if fee is taxable)."
+msgstr ""
+
+msgid "Standard"
+msgstr ""
+
+msgid "Awaiting custom order payment confirmation"
+msgstr ""
