@@ -84,6 +84,9 @@ final class LT_WC {
 		// Load conditional fees.
 		$this->load_conditional_fees();
 
+		// Load remove add to cart buttons.
+		$this->load_remove_add_to_cart();
+
 		// Load admin settings.
 		if ( is_admin() ) {
 			$this->load_admin_settings();
@@ -128,6 +131,13 @@ final class LT_WC {
 	 */
 	private function load_conditional_fees() {
 		require_once LT_WC_PLUGIN_DIR . 'includes/class-lt-wc-conditional-fees.php';
+	}
+
+	/**
+	 * Load remove add to cart buttons.
+	 */
+	private function load_remove_add_to_cart() {
+		require_once LT_WC_PLUGIN_DIR . 'includes/class-lt-wc-remove-add-to-cart.php';
 	}
 
 	/**

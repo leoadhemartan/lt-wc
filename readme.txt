@@ -8,8 +8,7 @@ Stable tag: 0.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Custom WooCommerce extensions and payment gateway with configurable fees and messaging.
-
+Don't be too impressed with the AI generated descriptions. This is just mostly just theme functions.php code snippets that I decided to migrate to a plugin.
 == Description ==
 
 LT WC provides enhanced payment gateway functionality for WooCommerce with flexible fee structures and custom messaging capabilities.

@@ -55,11 +55,13 @@ class LT_WC_Admin_Settings {
 		// Save settings if form submitted.
 		if ( isset( $_POST['lt_wc_save_settings'] ) && check_admin_referer( 'lt_wc_save_settings', 'lt_wc_nonce' ) ) {
 			$this->save_conditional_fees();
+			$this->save_remove_add_to_cart_settings();
 			echo '<div class="updated notice is-dismissible"><p>' . esc_html__( 'Settings saved.', 'lt-wc' ) . '</p></div>';
 		}
 
 		$fees = get_option( 'lt_wc_conditional_fees', array() );
 		$payment_gateways = $this->get_payment_gateways();
+		$remove_atc_options = get_option( 'lt_wc_remove_add_to_cart_options', array() );
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
@@ -67,6 +69,56 @@ class LT_WC_Admin_Settings {
 			<form method="post" action="">
 				<?php wp_nonce_field( 'lt_wc_save_settings', 'lt_wc_nonce' ); ?>
 				
+				<!-- Remove Add to Cart Settings -->
+				<h2><?php esc_html_e( 'Remove Add to Cart Buttons', 'lt-wc' ); ?></h2>
+				<p class="description">
+					<?php esc_html_e( 'Control where "Add to Cart" buttons appear in your WooCommerce store.', 'lt-wc' ); ?>
+				</p>
+
+				<table class="form-table" role="presentation">
+					<tbody>
+						<tr>
+							<th scope="row">
+								<label for="lt_wc_remove_shop_archive">
+									<?php esc_html_e( 'Shop & Archive Pages', 'lt-wc' ); ?>
+								</label>
+							</th>
+							<td>
+								<fieldset>
+									<label>
+										<input type="checkbox" name="lt_wc_remove_shop_archive" id="lt_wc_remove_shop_archive" value="yes" <?php checked( isset( $remove_atc_options['remove_shop_archive'] ) && 'yes' === $remove_atc_options['remove_shop_archive'] ); ?> />
+										<?php esc_html_e( 'Remove "Add to Cart" buttons from shop and archive pages', 'lt-wc' ); ?>
+									</label>
+									<p class="description">
+										<?php esc_html_e( 'When enabled, the "Add to Cart" button will be hidden on the main shop page and all product archive pages.', 'lt-wc' ); ?>
+									</p>
+								</fieldset>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">
+								<label for="lt_wc_remove_category_tag">
+									<?php esc_html_e( 'Category & Tag Pages', 'lt-wc' ); ?>
+								</label>
+							</th>
+							<td>
+								<fieldset>
+									<label>
+										<input type="checkbox" name="lt_wc_remove_category_tag" id="lt_wc_remove_category_tag" value="yes" <?php checked( isset( $remove_atc_options['remove_category_tag'] ) && 'yes' === $remove_atc_options['remove_category_tag'] ); ?> />
+										<?php esc_html_e( 'Remove "Add to Cart" buttons from category and tag pages', 'lt-wc' ); ?>
+									</label>
+									<p class="description">
+										<?php esc_html_e( 'When enabled, the "Add to Cart" button will be hidden on product category and tag archive pages.', 'lt-wc' ); ?>
+									</p>
+								</fieldset>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<hr style="margin: 30px 0;">
+
+				<!-- Conditional Fees Settings -->
 				<h2><?php esc_html_e( 'Conditional Fees', 'lt-wc' ); ?></h2>
 				<p class="description">
 					<?php esc_html_e( 'Configure conditional fees based on payment methods. These fees will be automatically applied at checkout when customers select specific payment methods.', 'lt-wc' ); ?>
@@ -306,6 +358,18 @@ class LT_WC_Admin_Settings {
 		}
 
 		update_option( 'lt_wc_conditional_fees', $fees );
+	}
+
+	/**
+	 * Save remove add to cart settings.
+	 */
+	private function save_remove_add_to_cart_settings() {
+		$options = array(
+			'remove_shop_archive' => isset( $_POST['lt_wc_remove_shop_archive'] ) ? 'yes' : 'no',
+			'remove_category_tag' => isset( $_POST['lt_wc_remove_category_tag'] ) ? 'yes' : 'no',
+		);
+
+		update_option( 'lt_wc_remove_add_to_cart_options', $options );
 	}
 }
 
